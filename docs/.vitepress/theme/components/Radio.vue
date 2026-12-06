@@ -3,6 +3,7 @@ import { ref, onBeforeUnmount } from 'vue'
 import radioData from '../../radio.json'
 import { useLocale } from '@/composables/useLocale'
 import { formatDate } from '@/utils/format'
+import { byDateDesc } from '@/utils/posts'
 
 /**
  * 电台页：剧集列表 + 单实例播放器。
@@ -22,7 +23,7 @@ interface Episode {
 
 const episodes = (radioData as Episode[])
   .slice()
-  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  .sort(byDateDesc)
 
 const { isEn, t } = useLocale()
 

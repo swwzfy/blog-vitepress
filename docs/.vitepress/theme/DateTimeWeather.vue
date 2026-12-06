@@ -194,14 +194,19 @@ onUnmounted(() => {
   margin-bottom: 14px;
 }
 
-/* 节日倒计时：样式与天气胶囊一致，靠 space-between 靠右 */
-.festival-chip {
-  margin-left: auto;
+/* 胶囊外壳：节日倒计时与天气共用（bg-soft 底 + 细边 + 药丸圆角 + 12px 小字） */
+.festival-chip,
+.weather {
   padding: 5px 12px;
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-divider);
   border-radius: 999px;
   font-size: 12px;
+}
+
+/* 节日倒计时：靠 space-between 靠右 */
+.festival-chip {
+  margin-left: auto;
   color: var(--vp-c-text-2);
 }
 
@@ -245,7 +250,7 @@ onUnmounted(() => {
   margin: 2px 0 4px;
   font-size: 34px;
   font-weight: 800;
-  font-family: 'JetBrains Mono', 'Noto Sans SC', 'Source Han Mono', monospace;
+  font-family: var(--font-mono);
   letter-spacing: 2px;
   line-height: 1.2;
   background: linear-gradient(120deg, var(--vp-c-brand-1), var(--vp-c-brand-2) 50%, var(--vp-c-brand-3));
@@ -261,15 +266,11 @@ onUnmounted(() => {
   -webkit-text-fill-color: var(--vp-c-text-3);
 }
 
+/* 天气胶囊：外壳同上，行内排布，字色比节日 chip 淡一档 */
 .weather {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 999px;
-  font-size: 12px;
   color: var(--vp-c-text-3);
 }
 

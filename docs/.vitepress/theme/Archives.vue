@@ -266,7 +266,9 @@ const MONTH_NAMES_EN = [
   transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
 
-.year-pill:hover {
+/* hover 与 scroll-spy 点亮的当前年份（.is-active）同一高亮态 */
+.year-pill:hover,
+.year-pill.is-active {
   color: var(--vp-c-brand-1);
   border-color: var(--vp-c-brand-1);
   background: var(--vp-c-brand-soft);
@@ -420,13 +422,6 @@ const MONTH_NAMES_EN = [
 .post-tag-more {
   background: transparent;
   border-style: dashed;
-}
-
-/* scroll-spy 点亮的当前年份 chip */
-.year-pill.is-active {
-  color: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
 }
 
 .post-time {

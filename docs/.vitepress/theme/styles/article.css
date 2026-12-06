@@ -39,23 +39,9 @@
   opacity: 0.4;
 }
 
-/* 朗读按钮：与元信息同行同字号，hover 点亮成主题色 */
-.tts-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  font-size: 14px;
-  color: var(--vp-c-text-3);
-  cursor: pointer;
-  transition: color 0.2s;
-}
-
-.tts-btn:hover {
-  color: var(--vp-c-brand-1);
-}
-
-/* 点赞按钮：与朗读按钮同族；已赞后保持主题色 */
+/* 朗读 / 点赞按钮：同族基础态（与元信息同行同字号）共用一份，
+   hover 点亮成主题色；点赞已赞后保持主题色 */
+.tts-btn,
 .like-btn {
   background: none;
   border: none;
@@ -67,6 +53,7 @@
   transition: color 0.2s;
 }
 
+.tts-btn:hover,
 .like-btn:hover,
 .like-btn.is-liked {
   color: var(--vp-c-brand-1);
@@ -316,7 +303,9 @@
   gap: var(--space-3);
 }
 
-.related-card {
+/* 相关文章卡与上一篇/下一篇卡同款：细边卡 + hover 品牌色描边（追光层见 home.css） */
+.related-card,
+.post-nav-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -328,7 +317,8 @@
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 
-.related-card:hover {
+.related-card:hover,
+.post-nav-card:hover {
   border-color: var(--vp-c-brand-1);
   box-shadow: 0 4px 16px var(--vp-c-brand-soft);
 }
@@ -354,24 +344,8 @@
   margin-top: var(--space-5);
 }
 
-.post-nav-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: 14px var(--space-4);
-  border: 1px solid var(--vp-c-border);
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  transition: border-color 0.25s, box-shadow 0.25s;
-}
-
-.post-nav-card:hover {
-  border-color: var(--vp-c-brand-1);
-  box-shadow: 0 4px 16px var(--vp-c-brand-soft);
-}
-
-/* 缺位（首篇/末篇）时占位对齐，不显示 */
+/* 缺位（首篇/末篇）时占位对齐，不显示；
+   .post-nav-card 的卡片基础样式与 .related-card 合并，见上方「相关文章推荐」 */
 .post-nav-card.is-empty {
   visibility: hidden;
 }

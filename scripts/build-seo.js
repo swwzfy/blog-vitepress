@@ -26,7 +26,7 @@ function resolveInside(root, p) {
   return resolved
 }
 
-/** 与 config.mts sitemap 同一套 URL 规则：无后缀，index 折叠成目录根 */
+/** 页面相对路径 → 站点 URL：无后缀，index 折叠成目录根。sitemap（config.mts）与逐页 head 注入共用 */
 function pageUrl(page) {
   const url = page.replace(/index\.(md|html)$/, '').replace(/\.(md|html)$/, '')
   return url === '' ? '/' : `/${url}`
@@ -108,4 +108,4 @@ function injectSeo(siteConfig, pageMeta) {
   console.log(`  build-seo: per-page head injected into ${injected} pages`)
 }
 
-module.exports = { loadPageMeta, injectSeo }
+module.exports = { loadPageMeta, injectSeo, pageUrl }

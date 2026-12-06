@@ -66,15 +66,7 @@
   overflow: hidden;
 }
 
-.friend-arrow {
-  color: var(--vp-c-text-3);
-  transition: transform 0.25s, color 0.25s;
-}
-
-.friend-card:hover .friend-arrow {
-  transform: translateX(3px);
-  color: var(--vp-c-brand-1);
-}
+/* .friend-arrow 行尾箭头与 .cmd-arrow 同款，规则合并见 home.css */
 
 /* 申请友链：本站信息键值对，mono 小字键名 */
 .friend-apply {
@@ -102,7 +94,7 @@
   flex-shrink: 0;
   min-width: 5.5em;
   color: var(--vp-c-text-3);
-  font-family: 'JetBrains Mono', 'Noto Sans SC', 'Source Han Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 12.5px;
 }
 
@@ -190,5 +182,5 @@
 .vp-doc .activity-meta {
   font-size: 12.5px;
   color: var(--vp-c-text-3);
-  font-family: 'JetBrains Mono', 'Noto Sans SC', 'Source Han Mono', monospace;
+  font-family: var(--font-mono);
 }

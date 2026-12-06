@@ -92,6 +92,20 @@
   opacity: 1;
 }
 
+/* 行尾箭头：快捷指令行（home-commands.css）与友链卡（friends.css）共用 ——
+   常态灰，所在行 hover 时右移并点亮 */
+.cmd-arrow,
+.friend-arrow {
+  color: var(--vp-c-text-3);
+  transition: transform 0.25s, color 0.25s;
+}
+
+.cmd-row:hover .cmd-arrow,
+.friend-card:hover .friend-arrow {
+  transform: translateX(3px);
+  color: var(--vp-c-brand-1);
+}
+
 /* ============================================
    首页 Bento 网格（HomeBento.vue 静态渲染）
    不再注入 VPFeatures（Teleport 在 SSG+hydration 下会错位），

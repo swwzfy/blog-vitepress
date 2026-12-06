@@ -298,12 +298,9 @@ export default defineConfig({
     const sitemap = new SitemapStream({ hostname })
     const pages = siteConfig.pages
       .filter(page => !pageMeta.get(page)?.draft)
-      .map(page => {
-      // pages 是相对路径且以 .md 结尾（如 'posts/x.md'）；.html 分支防御未来变化。
-      // URL 无后缀，与 RSS 里的链接惯例一致（nginx 侧做去后缀解析）
-      const url = page.replace(/index\.(md|html)$/, '').replace(/\.(md|html)$/, '')
-      return { url: url === '' ? '/' : `/${url}`, changefreq: 'weekly' }
-    })
+      // URL 无后缀、index 折叠成目录根（规则与逐页 head 注入同源，见 build-seo.js 的 pageUrl）；
+      // 与 RSS 里的链接惯例一致（nginx 侧做去后缀解析）
+      .map(page => ({ url: seo.pageUrl(page), changefreq: 'weekly' }))
     pages.forEach(page => sitemap.write(page))
     sitemap.end()
     const data = await streamToPromise(sitemap)
