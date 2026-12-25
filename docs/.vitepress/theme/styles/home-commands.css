@@ -32,8 +32,18 @@
 }
 
 .cmd-icon {
-  font-size: 18px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.cmd-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .cmd-text {
@@ -80,5 +90,4 @@
   font-size: 12.5px;
   color: var(--vp-c-text-2);
 }
-
 

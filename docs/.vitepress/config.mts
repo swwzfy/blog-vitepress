@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import { writeFileSync, readFileSync, readdirSync, existsSync, unlinkSync, statSync } from 'fs'
 import { resolve, sep } from 'path'
 import http, { IncomingMessage, ServerResponse, OutgoingHttpHeaders } from 'node:http'
+import Icons from 'unplugin-icons/vite'
 
 const hostname = 'https://www.jossecho.com'
 
@@ -192,6 +193,8 @@ export default defineConfig({
     // 给 dev / preview 的 RSS 与 HTML 预览补 Content-Type charset。
     // 多数 reader 优先看 HTTP 头而不是 XML prolog，缺 charset 在中文 Windows 上会乱码。
     plugins: [
+      // 技术栈图标：编译期把 Iconify 图标变成 Vue SVG 组件，只打包实际用到的几个，运行时不发请求
+      Icons({ compiler: 'vue3' }),
       // 构建期聚合友链 RSS（借鉴 Leelaa 的「圈子」页）：
       // FriendsLinks.vue eager import 生成的 friends-activity.json，
       // 所以必须在编译开始前完成抓取 —— 挂在 vite buildStart 而不是 buildEnd。

@@ -3,6 +3,8 @@ import { computed } from 'vue'
 import { zhPosts, enPosts, byDateDesc } from '@/utils/posts'
 import { formatDate } from '@/utils/format'
 import { useLocale } from '@/composables/useLocale'
+import IconMemo from '~icons/fluent-emoji-flat/memo'
+import IconArrowRight from '~icons/lucide/arrow-right'
 
 const RECENT_LIMIT = 5
 
@@ -19,9 +21,12 @@ const posts = computed(() => {
 <template>
   <div class="recent-posts">
     <h2 class="section-title">
-      <span class="title-icon">📝</span>
+      <IconMemo class="title-icon" aria-hidden="true" />
       {{ t('recentPosts') }}
-      <a class="view-all" :href="isEn ? '/en/archives' : '/archives'">{{ t('viewAll') }} →</a>
+      <a class="view-all" :href="isEn ? '/en/archives' : '/archives'">
+        {{ t('viewAll') }}
+        <IconArrowRight class="view-all-icon" aria-hidden="true" />
+      </a>
     </h2>
     <div class="posts-list">
       <a v-for="post in posts" :key="post.url" :href="post.url" class="post-card">
@@ -56,17 +61,28 @@ const posts = computed(() => {
 }
 
 .title-icon {
-  font-size: 28px;
+  width: 28px;
+  height: 28px;
+  flex: none;
 }
 
 /* 标题行右侧的「全部文章 →」，压掉 .vp-doc a 的下划线/配色 */
 .view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   margin-left: auto;
   font-size: 14px;
   font-weight: 500;
   color: var(--vp-c-text-3);
   text-decoration: none;
   transition: color 0.2s;
+}
+
+.view-all-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
 }
 
 .view-all:hover {

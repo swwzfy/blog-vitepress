@@ -8,6 +8,9 @@ import { useLocale } from '@/composables/useLocale'
 import { statsAvailable, setupSearchBeacon } from '@/utils/stats'
 import { setupSearchHotwords } from '@/utils/search-hotwords'
 import ArticleQrCode from './components/ArticleQrCode.vue'
+import IconEye from '~icons/lucide/eye'
+import IconSquare from '~icons/lucide/square'
+import IconVolume2 from '~icons/lucide/volume-2'
 
 const { Layout } = DefaultTheme
 const { frontmatter, page } = useData()
@@ -367,7 +370,10 @@ watch(() => page.value.relativePath, () => {
           <span class="meta-words">{{ wordCount }} {{ t('words') }}</span>
           <template v-if="postViews !== null">
             <span class="meta-dot">·</span>
-            <span class="meta-views">👁 {{ postViews }} {{ t('reads') }}</span>
+            <span class="meta-views">
+              <IconEye class="meta-icon" aria-hidden="true" />
+              {{ postViews }} {{ t('reads') }}
+            </span>
           </template>
           <template v-if="postLikes !== null">
             <span class="meta-dot">·</span>
@@ -384,7 +390,9 @@ watch(() => page.value.relativePath, () => {
           <template v-if="canSpeak">
             <span class="meta-dot">·</span>
             <button class="tts-btn" type="button" @click="toggleSpeech">
-              {{ speaking ? `⏹ ${t('ttsStop')}` : `🔊 ${t('ttsPlay')}` }}
+              <IconSquare v-if="speaking" class="meta-icon" aria-hidden="true" />
+              <IconVolume2 v-else class="meta-icon" aria-hidden="true" />
+              {{ speaking ? t('ttsStop') : t('ttsPlay') }}
             </button>
           </template>
         </div>

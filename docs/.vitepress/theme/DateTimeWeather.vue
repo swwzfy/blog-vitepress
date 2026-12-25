@@ -1,13 +1,30 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, shallowRef } from 'vue'
+import type { Component } from 'vue'
 import { useLocale } from '@/composables/useLocale'
+import IconClock from '~icons/fluent-emoji-flat/mantelpiece-clock'
+import IconCrescentMoon from '~icons/fluent-emoji-flat/crescent-moon'
+import IconSun from '~icons/fluent-emoji-flat/sun'
+import IconSunBehindSmallCloud from '~icons/fluent-emoji-flat/sun-behind-small-cloud'
+import IconSunset from '~icons/fluent-emoji-flat/sunset'
+import IconSunBehindCloud from '~icons/fluent-emoji-flat/sun-behind-cloud'
+import IconFog from '~icons/fluent-emoji-flat/fog'
+import IconSunBehindRainCloud from '~icons/fluent-emoji-flat/sun-behind-rain-cloud'
+import IconCloudWithRain from '~icons/fluent-emoji-flat/cloud-with-rain'
+import IconCloudWithSnow from '~icons/fluent-emoji-flat/cloud-with-snow'
+import IconThunderstorm from '~icons/fluent-emoji-flat/cloud-with-lightning-and-rain'
+import IconPartyPopper from '~icons/fluent-emoji-flat/party-popper'
+import IconHeartWithRibbon from '~icons/fluent-emoji-flat/heart-with-ribbon'
+import IconHammerAndWrench from '~icons/fluent-emoji-flat/hammer-and-wrench'
+import IconBalloon from '~icons/fluent-emoji-flat/balloon'
+import IconChristmasTree from '~icons/fluent-emoji-flat/christmas-tree'
 
 const { isEn, t } = useLocale()
 
 // 时钟数据源。SSR/水合期保持 null：时间随时钟流逝，静态渲染（SSG 时刻）与访问时刻
 // 必然不一致，直接渲染会 hydration mismatch 导致水合失败 —— 先出稳定占位，onMounted 再起真实时钟
 const now = ref<Date | null>(null)
-const weather = ref('')
+const weather = shallowRef<{ icon: Component; text: string } | null>(null)
 
 function updateTime() {
   now.value = new Date()
@@ -31,14 +48,14 @@ const hh = computed(() => (now.value ? String(now.value.getHours()).padStart(2, 
 const mm = computed(() => (now.value ? String(now.value.getMinutes()).padStart(2, '0') : '--'))
 const ss = computed(() => (now.value ? String(now.value.getSeconds()).padStart(2, '0') : '--'))
 
-// 时段 emoji 跟 getGreeting 同档位，给图标盒用（呼应 VPFeature 的 icon 槽）
-function greetingEmoji() {
-  if (!now.value) return '🕒'
+// 时段图标跟 getGreeting 同档位，给图标盒用（呼应 VPFeature 的 icon 槽）
+function getGreetingIcon() {
+  if (!now.value) return IconClock
   const h = now.value.getHours()
-  if (h < 6) return '🌙'
-  if (h < 12) return '☀️'
-  if (h < 18) return '🌤️'
-  return '🌆'
+  if (h < 6) return IconCrescentMoon
+  if (h < 12) return IconSun
+  if (h < 18) return IconSunBehindSmallCloud
+  return IconSunset
 }
 
 function getGreeting() {
@@ -52,32 +69,40 @@ function getGreeting() {
 
 // 公历固定节日倒计时（借鉴友链 Leelaa 首页的 STATUS 节日条；农历需查表换算，暂不覆盖）。
 // 跟随 now 的 computed：SSR 期 now 为 null 输出空串，水合后才有值，无 mismatch
-const FESTIVALS = [
-  { m: 1, d: 1, zh: '元旦', en: "New Year's Day", emoji: '🎊' },
-  { m: 2, d: 14, zh: '情人节', en: "Valentine's Day", emoji: '💝' },
-  { m: 5, d: 1, zh: '劳动节', en: 'Labour Day', emoji: '🛠️' },
-  { m: 6, d: 1, zh: '儿童节', en: "Children's Day", emoji: '🎈' },
-  { m: 10, d: 1, zh: '国庆节', en: 'National Day', emoji: '🇨🇳' },
-  { m: 12, d: 25, zh: '圣诞节', en: 'Christmas', emoji: '🎄' }
+type Festival = {
+  m: number
+  d: number
+  zh: string
+  en: string
+  icon: Component | string
+}
+const FESTIVALS: Festival[] = [
+  { m: 1, d: 1, zh: '元旦', en: "New Year's Day", icon: IconPartyPopper },
+  { m: 2, d: 14, zh: '情人节', en: "Valentine's Day", icon: IconHeartWithRibbon },
+  { m: 5, d: 1, zh: '劳动节', en: 'Labour Day', icon: IconHammerAndWrench },
+  { m: 6, d: 1, zh: '儿童节', en: "Children's Day", icon: IconBalloon },
+  // Fluent Emoji Flat 没有中国国旗图标，保留系统 emoji 兜底
+  { m: 10, d: 1, zh: '国庆节', en: 'National Day', icon: '🇨🇳' },
+  { m: 12, d: 25, zh: '圣诞节', en: 'Christmas', icon: IconChristmasTree }
 ]
 const festival = computed(() => {
-  if (!now.value) return ''
+  if (!now.value) return null
   const d = now.value
   const today = new Date(d.getFullYear(), d.getMonth(), d.getDate())
-  let next: { name: string; days: number; emoji: string } | null = null
+  let next: { name: string; days: number; icon: Component | string } | null = null
   for (let y = today.getFullYear(); y <= today.getFullYear() + 1; y++) {
     for (const f of FESTIVALS) {
       const days = Math.round((new Date(y, f.m - 1, f.d).getTime() - today.getTime()) / 86400000)
       if (days >= 0 && (!next || days < next.days)) {
-        next = { name: isEn.value ? f.en : f.zh, days, emoji: f.emoji }
+        next = { name: isEn.value ? f.en : f.zh, days, icon: f.icon }
       }
     }
   }
-  if (!next) return ''
+  if (!next) return null
   const text = next.days === 0
     ? t('todayIs', { name: next.name })
     : t('countdownTo', { name: next.name, days: next.days })
-  return `${next.emoji} ${text}`
+  return { icon: next.icon, text }
 })
 
 const weatherCodeMap: Record<number, { zh: string; en: string }> = {
@@ -107,16 +132,16 @@ const weatherCodeMap: Record<number, { zh: string; en: string }> = {
   99: { zh: '雷暴+大冰雹', en: 'Thunderstorm with Heavy Hail' }
 }
 
-function getWeatherEmoji(code: number): string {
-  if (code <= 1) return '☀️'
-  if (code <= 3) return '⛅'
-  if (code <= 48) return '🌫️'
-  if (code <= 55) return '🌦️'
-  if (code <= 65) return '🌧️'
-  if (code <= 77) return '🌨️'
-  if (code <= 82) return '🌧️'
-  if (code <= 86) return '🌨️'
-  return '⛈️'
+function getWeatherIcon(code: number) {
+  if (code <= 1) return IconSun
+  if (code <= 3) return IconSunBehindCloud
+  if (code <= 48) return IconFog
+  if (code <= 55) return IconSunBehindRainCloud
+  if (code <= 65) return IconCloudWithRain
+  if (code <= 77) return IconCloudWithSnow
+  if (code <= 82) return IconCloudWithRain
+  if (code <= 86) return IconCloudWithSnow
+  return IconThunderstorm
 }
 
 // 天气数据来自共享模块 weather.js（粒子换肤同一数据源，全站只发一次请求、30 分钟自刷）。
@@ -137,9 +162,10 @@ onMounted(() => {
         const desc = weatherCodeMap[w.code]
         const text = desc ? (isEn.value ? desc.en : desc.zh) : ''
         // 城市名带上访客才看得出「这是我所在地的天气」（IP 定位失败兜底时是 Yangzhou）
-        weather.value = [getWeatherEmoji(w.code), w.city, `${w.temperature}°C`, text]
-          .filter(Boolean)
-          .join(' ')
+        weather.value = {
+          icon: getWeatherIcon(w.code),
+          text: [w.city, `${w.temperature}°C`, text].filter(Boolean).join(' ')
+        }
       })
     })
     .catch(() => {})
@@ -155,14 +181,28 @@ onUnmounted(() => {
 <template>
   <div class="datetime-weather">
     <div class="greeting-row">
-      <span class="icon-box">{{ greetingEmoji() }}</span>
+      <span class="icon-box">
+        <component :is="getGreetingIcon()" class="greeting-icon" aria-hidden="true" />
+      </span>
       <span class="greeting">{{ getGreeting() }}</span>
-      <span v-show="festival" class="festival-chip">{{ festival }}</span>
+      <span v-if="festival" class="festival-chip">
+        <component
+          :is="festival.icon"
+          v-if="typeof festival.icon !== 'string'"
+          class="festival-icon"
+          aria-hidden="true"
+        />
+        <span v-else class="festival-emoji" aria-hidden="true">{{ festival.icon }}</span>
+        <span>{{ festival.text }}</span>
+      </span>
     </div>
     <div class="info-row">
       <span class="date">{{ formatDate() }}</span>
       <span class="time">{{ hh }}<span class="time-colon">:</span>{{ mm }}<span class="time-sec">{{ ss }}</span></span>
-      <span v-show="weather" class="weather">{{ weather }}</span>
+      <span v-if="weather" class="weather">
+        <component :is="weather.icon" class="weather-icon" aria-hidden="true" />
+        <span>{{ weather.text }}</span>
+      </span>
     </div>
   </div>
 </template>
@@ -185,7 +225,7 @@ onUnmounted(() => {
   box-shadow: 0 4px 20px var(--vp-c-brand-soft);
 }
 
-/* 头部：时段 emoji 图标盒 + 问候语 + 节日倒计时，结构对齐三张特性卡的 icon 槽 */
+/* 头部：时段图标盒 + 问候语 + 节日倒计时，结构对齐三张特性卡的 icon 槽 */
 .greeting-row {
   display: flex;
   align-items: center;
@@ -207,7 +247,21 @@ onUnmounted(() => {
 /* 节日倒计时：靠 space-between 靠右 */
 .festival-chip {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   color: var(--vp-c-text-2);
+}
+
+.festival-icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.festival-emoji {
+  font-size: 14px;
+  line-height: 1;
 }
 
 .icon-box {
@@ -220,6 +274,11 @@ onUnmounted(() => {
   font-size: 24px;
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-divider);
+}
+
+.greeting-icon {
+  width: 28px;
+  height: 28px;
 }
 
 .greeting {
@@ -272,6 +331,12 @@ onUnmounted(() => {
   align-items: center;
   gap: 6px;
   color: var(--vp-c-text-3);
+}
+
+.weather-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
 }
 
 @media (max-width: 768px) {

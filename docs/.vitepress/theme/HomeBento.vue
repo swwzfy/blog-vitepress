@@ -4,6 +4,19 @@ import { useRouter } from 'vitepress'
 import { useLocale } from '@/composables/useLocale'
 import { zhPosts, enPosts, postRoutePath } from '@/utils/posts'
 import { statsAvailable } from '@/utils/stats'
+import IconHighVoltage from '~icons/fluent-emoji-flat/high-voltage'
+import IconWritingHand from '~icons/fluent-emoji-flat/writing-hand'
+import IconSeedling from '~icons/fluent-emoji-flat/seedling'
+import IconPostbox from '~icons/fluent-emoji-flat/postbox'
+import IconFire from '~icons/fluent-emoji-flat/fire'
+import IconKeyboard from '~icons/fluent-emoji-flat/keyboard'
+import IconGameDie from '~icons/fluent-emoji-flat/game-die'
+import IconOpenBook from '~icons/fluent-emoji-flat/open-book'
+import IconRingedPlanet from '~icons/fluent-emoji-flat/ringed-planet'
+import IconHouseWithGarden from '~icons/fluent-emoji-flat/house-with-garden'
+import IconEye from '~icons/lucide/eye'
+import IconArrowUpRight from '~icons/lucide/arrow-up-right'
+import IconArrowRight from '~icons/lucide/arrow-right'
 
 const { isEn, t } = useLocale()
 const router = useRouter()
@@ -119,31 +132,31 @@ function askAnswer() {
         <!-- 三张导航卡：整卡可点，hover 右上角亮出 ↗ -->
         <a class="item" :href="isEn ? '/en/projects' : '/projects'">
           <div class="bento-card">
-            <span class="bento-arrow" aria-hidden="true">↗</span>
-            <div class="bento-icon">⚡</div>
+            <IconArrowUpRight class="bento-arrow" aria-hidden="true" />
+            <div class="bento-icon"><IconHighVoltage aria-hidden="true" /></div>
             <h3 class="bento-title">{{ t('bentoTech') }}</h3>
             <p class="bento-desc">{{ t('bentoDescTech') }}</p>
           </div>
         </a>
         <a class="item" :href="isEn ? '/en/archives' : '/archives'">
           <div class="bento-card">
-            <span class="bento-arrow" aria-hidden="true">↗</span>
-            <div class="bento-icon">✍️</div>
+            <IconArrowUpRight class="bento-arrow" aria-hidden="true" />
+            <div class="bento-icon"><IconWritingHand aria-hidden="true" /></div>
             <h3 class="bento-title">{{ t('bentoWriting') }}</h3>
             <p class="bento-desc">{{ t('bentoDescWriting') }}</p>
           </div>
         </a>
         <a class="item bento-item-wide" :href="isEn ? '/en/life' : '/life'">
           <div class="bento-card">
-            <span class="bento-arrow" aria-hidden="true">↗</span>
-            <div class="bento-icon">🌱</div>
+            <IconArrowUpRight class="bento-arrow" aria-hidden="true" />
+            <div class="bento-icon"><IconSeedling aria-hidden="true" /></div>
             <h3 class="bento-title">{{ t('bentoLife') }}</h3>
             <p class="bento-desc">{{ t('bentoDescLife') }}</p>
           </div>
         </a>
         <div class="item bento-item-wide">
           <div class="bento-card">
-            <div class="bento-icon">📮</div>
+            <div class="bento-icon"><IconPostbox aria-hidden="true" /></div>
             <h3 class="bento-title">{{ t('bentoSubscribe') }}</h3>
             <p class="bento-desc">{{ t('bentoDescSubscribe') }}</p>
             <div class="bento-links">
@@ -158,13 +171,16 @@ function askAnswer() {
              数据来自自建统计，接口不可达时整卡不渲染 -->
         <div v-if="hotPosts.length" class="item bento-item-full">
           <div class="bento-card">
-            <div class="bento-icon">🔥</div>
+            <div class="bento-icon"><IconFire aria-hidden="true" /></div>
             <h3 class="bento-title">{{ t('hotPosts') }}</h3>
             <ul class="hot-list">
               <li v-for="p in hotPosts" :key="p.url">
                 <a class="hot-link" :href="p.url" :title="p.title">
                   <span class="hot-name">{{ p.title }}</span>
-                  <span class="hot-views">👁 {{ p.views }} {{ t('reads') }}</span>
+                  <span class="hot-views">
+                    <IconEye class="hot-views-icon" aria-hidden="true" />
+                    {{ p.views }} {{ t('reads') }}
+                  </span>
                 </a>
               </li>
             </ul>
@@ -172,41 +188,41 @@ function askAnswer() {
         </div>
         <div class="item bento-item-full">
           <div class="bento-card cmd-card">
-            <div class="bento-icon">⌨️</div>
+            <div class="bento-icon"><IconKeyboard aria-hidden="true" /></div>
             <h3 class="bento-title">{{ t('bentoCommands') }}</h3>
             <p class="bento-desc">{{ t('bentoDescCommands') }}</p>
             <div class="cmd-list">
               <button class="cmd-row" type="button" @click="randomPost">
-                <span class="cmd-icon">🎲</span>
+                <span class="cmd-icon"><IconGameDie aria-hidden="true" /></span>
                 <span class="cmd-text">
                   <span class="cmd-name">{{ t('cmdRandomPost') }}</span>
                   <code class="cmd-code">kiran.randomPost()</code>
                 </span>
-                <span class="cmd-arrow">→</span>
+                <IconArrowRight class="cmd-arrow" aria-hidden="true" />
               </button>
               <button class="cmd-row" type="button" @click="askAnswer">
-                <span class="cmd-icon">📖</span>
+                <span class="cmd-icon"><IconOpenBook aria-hidden="true" /></span>
                 <span class="cmd-text">
                   <span class="cmd-name">{{ t('cmdAnswer') }}</span>
                   <code class="cmd-code">kiran.answerAsk()</code>
                 </span>
-                <span class="cmd-arrow">→</span>
+                <IconArrowRight class="cmd-arrow" aria-hidden="true" />
               </button>
               <a class="cmd-row" :href="wanderUrl" target="_blank" rel="noopener" @click="pickPlanet">
-                <span class="cmd-icon">🪐</span>
+                <span class="cmd-icon"><IconRingedPlanet aria-hidden="true" /></span>
                 <span class="cmd-text">
                   <span class="cmd-name">{{ t('cmdWander') }}</span>
                   <code class="cmd-code">kiran.wander()</code>
                 </span>
-                <span class="cmd-arrow">→</span>
+                <IconArrowRight class="cmd-arrow" aria-hidden="true" />
               </a>
               <a class="cmd-row" href="https://leelaa.cn" target="_blank" rel="noopener">
-                <span class="cmd-icon">🏡</span>
+                <span class="cmd-icon"><IconHouseWithGarden aria-hidden="true" /></span>
                 <span class="cmd-text">
                   <span class="cmd-name">{{ t('cmdVisitFriend') }}</span>
                   <code class="cmd-code">kiran.friendRandom()</code>
                 </span>
-                <span class="cmd-arrow">→</span>
+                <IconArrowRight class="cmd-arrow" aria-hidden="true" />
               </a>
               <div v-if="feedback" class="cmd-output">↳ {{ feedback }}</div>
             </div>

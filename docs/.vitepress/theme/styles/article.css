@@ -39,6 +39,12 @@
   opacity: 0.4;
 }
 
+.meta-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 /* 朗读 / 点赞按钮：同族基础态（与元信息同行同字号）共用一份，
    hover 点亮成主题色；点赞已赞后保持主题色 */
 .tts-btn,
@@ -51,6 +57,18 @@
   color: var(--vp-c-text-3);
   cursor: pointer;
   transition: color 0.2s;
+}
+
+.tts-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.meta-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
 }
 
 .tts-btn:hover,

@@ -7,6 +7,7 @@
 - **框架**: VitePress 1.6.4
 - **语言**: TypeScript / Vue 3
 - **字体**: 霞鹜文楷 Screen（标题展示字）+ JetBrains Mono（首页时钟），正文走系统字体栈
+- **图标**: unplugin-icons + Iconify（Simple Icons / Fluent Emoji Flat / Lucide，编译期内联 SVG）
 - **部署**: 静态站点，`npm run build` 输出到 `docs/.vitepress/dist`
 
 ## 项目结构
@@ -87,6 +88,17 @@ docs/
 10. **自定义 404 页** — 星空动画 + 返回按钮
 
 移动端（< 768px）关闭粒子和光晕；`prefers-reduced-motion: reduce` 下动效整体静态化。
+
+## 图标体系
+
+界面图标统一由 `unplugin-icons` 在编译期内联成 SVG，运行时零外部请求；除下列保留的 emoji 外，不再依赖系统 emoji 字体：
+
+- **技术栈**：Simple Icons 单色轮廓 + 每项浅/暗两套品牌色，对比度按徽章底色校验 ≥4.5:1
+- **彩色功能图标**：Fluent Emoji Flat，覆盖天气、时段问候、节日倒计时、Bento 卡片、快捷指令与最近文章标题
+- **单色操作图标**：Lucide（浏览量、朗读、箭头等），`currentColor` 跟随文字颜色
+- **保留 emoji**：文章表情反馈、点赞，以及国庆节国旗（Fluent Emoji Flat 无国旗图标）
+
+图标集合的 JSON 数据都是 devDependencies，只参与构建；新增图标在组件里 `import IconX from '~icons/<collection>/<name>'` 即可。
 
 ## 国际化（i18n）
 
@@ -188,6 +200,7 @@ npm run build       # 生成静态文件到 docs/.vitepress/dist
 
 ## 近期改进
 
+- ✅ 图标体系改造：技术栈换成 Simple Icons 品牌色单色图标；首页天气 / 节日 / Bento 卡片 / 快捷指令换成 Fluent Emoji Flat 彩色 SVG；浏览量 / 朗读 / 箭头换成 Lucide 单色图标
 - ✅ 文章页右侧目录下新增「扫码在手机上阅读本文」二维码：按当前 URL 实时生成，`qrcode` 懒加载，中英双语
 - ✅ 文章页新增 TL;DR「先说结论」摘要块、浏览量 / 点赞 / 表情反馈、浏览器原生朗读（speechSynthesis）
 - ✅ 首页专业化改版：技术栈标签条 + 导航精简；关于页控制台彩蛋；搜索中文分词与热词提示

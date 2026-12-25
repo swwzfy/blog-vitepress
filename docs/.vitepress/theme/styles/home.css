@@ -106,6 +106,12 @@
   color: var(--vp-c-brand-1);
 }
 
+.cmd-arrow {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
 /* ============================================
    首页 Bento 网格（HomeBento.vue 静态渲染）
    不再注入 VPFeatures（Teleport 在 SSG+hydration 下会错位），
@@ -195,6 +201,8 @@
   position: absolute;
   top: var(--space-4);
   right: var(--space-4);
+  width: 16px;
+  height: 16px;
   font-size: 16px;
   line-height: 1;
   color: var(--vp-c-brand-1);
@@ -210,9 +218,13 @@
 }
 
 .bento-icon {
-  font-size: 24px;
-  line-height: 1;
   margin-bottom: var(--space-4);
+}
+
+.bento-icon svg {
+  display: block;
+  width: 28px;
+  height: 28px;
 }
 
 /* .vp-doc 前缀压制全局排版污染：HomeBento 渲染在 markdown Content（.vp-doc）内，
@@ -274,9 +286,18 @@
 }
 
 .hot-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   flex-shrink: 0;
   font-size: 13px;
   color: var(--vp-c-text-3);
+}
+
+.hot-views-icon {
+  flex: none;
+  width: 13px;
+  height: 13px;
 }
 
 @media (min-width: 960px) {
