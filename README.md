@@ -15,26 +15,25 @@
 docs/
 ├── .vitepress/
 │   ├── config.mts          # 站点配置（导航、i18n、插件、构建钩子）
-│   ├── secure-words.txt    # 敏感词列表（评论功能未上线，当前未被引用，保留备用）
+│   ├── secure-words.txt    # 敏感词列表（评论功能已下线，当前未被引用，保留备用）
 │   ├── theme/
 │   │   ├── index.ts         # 主题入口（注册全局组件、加载特效）
-│   │   ├── Layout.vue        # 自定义布局（文章头部、相关推荐、404、页脚、live2D）
+│   │   ├── Layout.vue        # 自定义布局（文章头部、相关推荐、404、页脚、live2D、二维码挂载）
 │   │   ├── Tags.vue          # 标签页组件
 │   │   ├── Archives.vue      # 归档页组件
 │   │   ├── Stats.vue         # 统计组件（文章数、字数等）
 │   │   ├── RecentPosts.vue   # 首页近期文章组件
 │   │   ├── DateTimeWeather.vue # 首页日期天气组件
-│   │   ├── LifeList.vue      # 生活页列表组件（位于 components/ 下）
 │   │   ├── useTags.ts        # 标签数据加载
 │   │   ├── page-transitions.js # 页面过渡（View Transitions）
-│   │   ├── custom.css        # 自定义样式（配色、动画、光标）
 │   │   ├── effects.js        # 粒子（季节+天气换装）+ 鼠标光晕 + 进度条/回到顶部/灯箱
 │   │   ├── weather.js        # 访客实时天气共享源（服务端定位优先/直连回退/扬州兜底三级链，时钟卡与粒子换肤共用）
+│   │   ├── styles/           # 分域样式（tokens / base / home / article / footer / ...）
 │   │   ├── composables/      # 组合式函数（useLocale 等）
-│   │   ├── components/       # 页面级组件（LifeList.vue）
-│   │   └── utils/            # 工具函数（posts、types、format）
-│   ├── public/               # 静态资源（favicon、og 图、feed、二维码等）
+│   │   ├── components/       # 页面级组件（LifeList / ArticleQrCode / Shelf 等）
+│   │   └── utils/            # 工具函数（posts、types、format 等）
 │   └── dist/                 # 构建产物（部署用，不纳入版本管理）
+├── public/                   # 静态资源（favicon、og 图、feed、live2d、二维码等）
 ├── index.md                 # 中文首页
 ├── about.md                 # 中文关于页
 ├── archives.md              # 中文文章归档
@@ -43,7 +42,7 @@ docs/
 ├── projects.md              # 中文项目展示
 ├── friends.md               # 中文友链
 ├── life.md                  # 中文生活页
-├── posts/                   # 中文文章目录（已发布 19 篇 + 草稿 2 篇，中英镜像；列表按 frontmatter 驱动，不在此逐一罗列）
+├── posts/                   # 中文文章目录（中英镜像；列表按 frontmatter 驱动，不在此逐一罗列）
 └── en/                      # 英文版本（镜像结构）
     ├── index.md
     ├── about.md
@@ -60,37 +59,31 @@ docs/
 
 ## 配色方案
 
-| 用途 | 色值 | 说明 |
-|------|------|------|
-| 主色 Brand-1 | `#6c5ce7` | 紫色，用于按钮、链接、粒子 |
-| 副色 Brand-2 | `#a29bfe` | 淡紫色，光标、hover 态 |
-| 强调色 Brand-3 | `#fd79a8` | 粉色，渐变点缀 |
-| 辅助色 | `#00cec9` | 青色，背景渐变点缀 |
+配色 token 定义在 `styles/tokens.css`：
 
-CSS 变量定义在 `custom.css`：
-```css
-:root {
-  --vp-c-brand-1: #6c5ce7;
-  --vp-c-brand-2: #a29bfe;
-  --vp-c-brand-3: #fd79a8;
-}
-```
+| Token | 浅色 | 暗色 | 说明 |
+|------|------|------|------|
+| `--vp-c-brand-1` | `#5b4dd1` | `#7c6fef` | 主色，用于按钮、链接、强调 |
+| `--vp-c-brand-2` | `#6c5ce7` | `#a29bfe` | 次级紫，渐变与 hover |
+| `--vp-c-brand-3` | `#c04f74` | `#fd79a8` | 粉色端点，渐变点缀 |
 
-背景渐变使用 `radial-gradient` 三色叠加，配合 `hue-rotate` 动画流动。
+`--vp-c-brand-soft` 为对应低透明度底/辉光（浅色 `rgba(108, 92, 231, 0.14)`，暗色 `rgba(162, 155, 254, 0.16)`）。
+
+背景是 `styles/base.css` 中的静态紫粉双色 `radial-gradient` 氛围层，不做全屏流动动画（避免逐帧重绘和色相漂移）。
 
 ## 视觉效果与交互
 
 页面特效在 `effects.js` 中实现（`index.ts` 动态导入，重特效经 `requestIdleCallback` 延后，SSR 安全）：
 
-1. **背景渐变** — 三色径向渐变 + 15s 流动动画
+1. **背景氛围层** — 静态紫粉双色 `radial-gradient`
 2. **粒子系统（季节 + 天气换装）** — Canvas 绘制，四季花历按月份自动切换：3-4 月樱花瓣（尖端缺刻）+ 桃花混飘、6-8 月亮色荷塘背景（荷叶摇曳 + 荷花呼吸 + 蜻蜓点水 + 落英漂水 + 双圈涟漪，暗色下流萤）、10-11 月红枫（手调锯齿轮廓 + 主脉五出）+ 银杏混飘、12-2 月晴日梅花 + 冰晶明灭（实际雪天切雪花，暗色纯白 / 亮色灰蓝）、5/9 月素净微粒 + 连线；深夜（23 点后）且暗色切为星空 + 流星；访客所在地实时天气（`weather.js` 共享模块，定位三级链：同源 `/api/weather`（stats 后端 ip2region 离线库）→ 浏览器直连 ipwho/geojs → 扬州兜底，全程免授权弹窗、失败逐级静默；30 分钟自刷）覆盖季节逻辑——雨系（含雷暴）切雨丝、雪系切雪，晴/多云/雾不干预；切换主题、天气刷新或回到前台时实时重估皮肤
-3. **鼠标光晕** — 500px 径向渐变跟随鼠标，blur(40px)
+3. **鼠标光晕** — 500px 径向渐变跟随鼠标，blur(25px)
 4. **阅读进度条 / 回到顶部** — 滚动驱动
 5. **卡片 Spotlight** — 指针相对坐标写入 CSS 变量，供卡片边框追光层使用
 6. **图片灯箱** — 点击文章内图片全屏查看，Esc 或点击遮罩关闭
-7. **live2D 看板娘** — 桌面端（≥768px）从 CDN 动态加载 tororo 白猫模型，移动端自动关闭
+7. **live2D 看板娘** — 桌面端（≥768px）从站内 `/live2d/`（`docs/public/live2d/`）自托管加载 tororo 白猫模型，移动端自动关闭
 8. **路由过渡** — `page-transitions.js` 用 View Transitions API 包住 SPA 导航做 cross-fade，不支持的浏览器静默跳过
-9. **文章页增强** — 构建期字数与阅读时长、相关文章推荐（按标签匹配，取前 3 篇）、上下篇导航
+9. **文章页增强** — 构建期字数与阅读时长、TL;DR「先说结论」摘要、相关文章推荐（按标签匹配，取前 3 篇）、上下篇导航、浏览量 / 点赞 / 表情反馈、浏览器原生朗读，以及右侧目录下方按当前 URL 实时生成的「扫码在手机上阅读本文」二维码
 10. **自定义 404 页** — 星空动画 + 返回按钮
 
 移动端（< 768px）关闭粒子和光晕；`prefers-reduced-motion: reduce` 下动效整体静态化。
@@ -111,8 +104,11 @@ title: 文章标题
 date: 2026-06-14
 tags: [标签1, 标签2]
 description: 文章描述，用于 SEO
+tldr: 文章开头的「先说结论」摘要
 ---
 ```
+
+`tags` 从 `TAG-TAXONOMY.md` 的 12 个主题里选；`tldr` 可选，用于文章头部的「先说结论」区块。
 
 阅读时长与字数由构建期 `scripts/build-posts-meta.js` 扫描正文生成 `posts-meta.json`，`Layout.vue` 直接取值（SSG 输出即非 0），无需手动填写。
 
@@ -150,7 +146,7 @@ npm run og                 # 重生成 OG 图（.agents/scripts/make-og.js）
 ## 评论与敏感词
 
 - 评论组件依赖 `@giscus/vue` 已安装，但**评论功能当前已下线**（`Layout.vue` 中 `<Comment>` 已注释，未启用）。
-- `docs/.vitepress/secure-words.txt` 为**敏感词列表**，原计划用于评论过滤；因评论未上线，当前未被引用，保留备用。
+- `docs/.vitepress/secure-words.txt` 为**敏感词列表**，原计划用于评论过滤；因评论已下线，当前未被引用，保留备用。
 
 ## RSS 订阅
 
@@ -184,7 +180,7 @@ npm run build       # 生成静态文件到 docs/.vitepress/dist
 
 > 统计服务如有改动，另需覆盖服务器上的 `server/stats.py` 并 `systemctl restart stats`；天气定位还需 ip2region 数据文件（详见 `server/README.md`）。
 >
-> 当前为手动上传部署。如需「改完一键发布」，可后续增加 `rsync` / `scp` 脚本或 CI（如 GitHub Actions），尚未实现。
+> 当前为手动上传部署；如需「改完一键发布」，可后续增加 `rsync` / `scp` 脚本。GitHub Actions 的 CI 只跑校验和构建，不会自动部署。
 
 ### Netlify / Vercel 部署配置
 
@@ -192,6 +188,10 @@ npm run build       # 生成静态文件到 docs/.vitepress/dist
 
 ## 近期改进
 
+- ✅ 文章页右侧目录下新增「扫码在手机上阅读本文」二维码：按当前 URL 实时生成，`qrcode` 懒加载，中英双语
+- ✅ 文章页新增 TL;DR「先说结论」摘要块、浏览量 / 点赞 / 表情反馈、浏览器原生朗读（speechSynthesis）
+- ✅ 首页专业化改版：技术栈标签条 + 导航精简；关于页控制台彩蛋；搜索中文分词与热词提示
+- ✅ 构建优化：10 个全局组件静态并入 theme chunk；样式按域拆分并合并重复规则
 - ✅ 粒子背景四季花历 + 实时天气换装：樱花桃花 / 荷塘 / 枫叶银杏 / 梅花冰晶 / 雪 / 雨丝 / 深夜星空流星（雨雪由访客所在地实时天气驱动——定位三级链：stats 后端 ip2region → 浏览器直连 → 扬州兜底）
 - ✅ 天气链路容错加固：天气模块运行时动态加载（chunk 缺失只降级、不拖垮其他特效）；顺修 rAF 停帧监听注册失效的历史 bug（visibilityWatchers 误用数组 .add）
 - ✅ 自建访客统计替代不蒜子（`server/` 纯标准库 Python + SQLite），扩展点赞、热榜、搜索热词与友链动态服务端化
