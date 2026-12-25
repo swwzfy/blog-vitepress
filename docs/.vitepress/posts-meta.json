@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T14:09:26.445Z",
+  "generatedAt": "2026-12-25T05:29:38.566Z",
   "zh": [
     {
       "path": "posts/ai-code-edit-weaknesses.md",
@@ -36,6 +36,18 @@
         "服务器运维"
       ],
       "words": 1188
+    },
+    {
+      "path": "posts/baota-nginx-hardening.md",
+      "url": "/posts/baota-nginx-hardening",
+      "title": "宝塔 + Nginx 加固实录：一次博客配置体检踩的四个坑",
+      "date": "2026-12-25",
+      "description": "从「宝塔面板打不开」一路排查到给博客 Nginx 做安全加固，记录了 HSTS 误判、双 server 块互相遮蔽、add_header 继承陷阱、宝塔 SSL 指令重复四个坑，外加一份验证清单和 90 天证书手动续期流程。",
+      "tags": [
+        "服务器运维",
+        "安全"
+      ],
+      "words": 3116
     },
     {
       "path": "posts/blog-modern-makeover.md",
@@ -279,6 +291,18 @@
         "Server Ops"
       ],
       "words": 849
+    },
+    {
+      "path": "en/posts/baota-nginx-hardening.md",
+      "url": "/en/posts/baota-nginx-hardening",
+      "title": "Baota + Nginx Hardening: Four Traps from a Blog Config Audit",
+      "date": "2026-12-25",
+      "description": "A Baota panel that would not open led to a full security pass over my blog's Nginx config — an HSTS misdiagnosis, duplicate server blocks, add_header inheritance, and duplicate SSL directives from Baota. Plus a verification checklist and a 90-day manual certificate renewal routine.",
+      "tags": [
+        "Server Ops",
+        "Security"
+      ],
+      "words": 2527
     },
     {
       "path": "en/posts/blog-modern-makeover.md",
