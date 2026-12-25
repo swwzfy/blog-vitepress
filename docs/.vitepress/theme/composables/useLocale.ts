@@ -37,6 +37,7 @@ const dict = {
   hotPosts: { zh: '热门阅读', en: 'Popular' },
   ttsPlay: { zh: '朗读本文', en: 'Read aloud' },
   ttsStop: { zh: '停止朗读', en: 'Stop reading' },
+  qrScanMobile: { zh: '扫码在手机上阅读本文', en: 'Scan to read this article on your phone' },
   footerDesc: {
     zh: '独立开发者 · 写作者 · 坐标扬州',
     en: 'Indie Developer · Writer · Based in Yangzhou'

@@ -7,6 +7,7 @@ import { formatDate } from '@/utils/format'
 import { useLocale } from '@/composables/useLocale'
 import { statsAvailable, setupSearchBeacon } from '@/utils/stats'
 import { setupSearchHotwords } from '@/utils/search-hotwords'
+import ArticleQrCode from './components/ArticleQrCode.vue'
 
 const { Layout } = DefaultTheme
 const { frontmatter, page } = useData()
@@ -433,6 +434,10 @@ watch(() => page.value.relativePath, () => {
         <div v-else class="post-nav-card is-empty" aria-hidden="true"></div>
       </div>
       <!-- <Comment v-if="isArticle" /> --> <!-- 评论功能已下线 -->
+    </template>
+
+    <template #aside-outline-after>
+      <ArticleQrCode v-if="isArticle" />
     </template>
 
     <template #not-found>
